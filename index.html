@@ -1,20 +1,111 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Responsive Form + Table</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        max-width: 800px;
+        margin: auto;
+    }
+
+    h2 {
+        text-align: center;
+        color: #333;
+    }
+
+    form {
+        background: #f7f7f7;
+        padding: 20px;
+        border-radius: 8px;
+    }
+
+    input, textarea {
+        width: 100%;
+        padding: 12px;
+        margin: 8px 0;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 16px;
+        box-sizing: border-box;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        background: #4CAF50;
+        border: none;
+        color: white;
+        border-radius: 6px;
+        font-size: 18px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #45a049;
+    }
+
+    /* RESPONSIVE TABLE */
+    .table-container {
+        width: 100%;
+        overflow-x: auto; /* scroll on mobile */
+        margin-top: 20px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 500px; /* prevent breaking on mobile */
+    }
+
+    th, td {
+        padding: 10px;
+        border: 1px solid #ccc;
+        text-align: left;
+    }
+
+    th {
+        background: #eaeaea;
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 600px) {
+        body {
+            padding: 10px;
+        }
+
+        button {
+            font-size: 16px;
+        }
+
+        input, textarea {
+            font-size: 14px;
+        }
+    }
+</style>
+</head>
+
 <body>
 
 <h2>Submit Details</h2>
 
 <form id="myForm">
-  <input type="text" id="name" placeholder="Name" required><br><br>
-  <input type="email" id="email" placeholder="Email" required><br><br>
-  <textarea id="message" placeholder="Message"></textarea><br><br>
+  <input type="text" id="name" placeholder="Name" required>
+  <input type="email" id="email" placeholder="Email" required>
+  <textarea id="message" placeholder="Message"></textarea>
   <button type="submit">Submit</button>
 </form>
 
 <br><hr><br>
 
 <h2>Submitted Records</h2>
-<table border="1" cellpadding="8" id="recordsTable"></table>
+<div class="table-container">
+  <table id="recordsTable" cellpadding="8"></table>
+</div>
 
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycbwRPLj2szPVQIksbQx3FXsF2eLa66DJ6kr_OjyBoFEdSvWRGI0agDcLjZWK4y-ml3lo_A/exec";
@@ -54,7 +145,7 @@ function appendRowToTable(data) {
     tr += `<td>${data.message}</td>`;
     tr += "</tr>";
 
-    table.innerHTML += tr; // adds row at bottom
+    table.innerHTML += tr;
 }
 
 
@@ -76,9 +167,7 @@ document.getElementById("myForm").addEventListener("submit", function(e) {
   .then(() => {
     alert("Form submitted!");
 
-    // ⬇️ Add the new row immediately
     appendRowToTable(formData);
-
     document.getElementById("myForm").reset();
   });
 });
